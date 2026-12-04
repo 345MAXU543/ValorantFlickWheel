@@ -1,0 +1,183 @@
+import { ActionType, SystemActionId, ThemeId, TriggerKind } from "../types";
+
+export interface LocaleDescriptor {
+  /** BCP-47 identifier stored in config.json (e.g. "zh-TW", "en", "ja") */
+  id: string;
+  /** Language name displayed in its native script so any user can recognize it */
+  nativeLabel: string;
+  /** Short uppercase tag shown in dropdown lists */
+  badge: string;
+}
+
+export interface TranslationBundle {
+  header: {
+    title: string;
+    tabWheel: string;
+    tabTriggers: string;
+    languageLabel: string;
+    closeHintBtn: string;
+    saving: string;
+    saved: string;
+    ready: string;
+    loadingTimeout: string;
+    loadingText: string;
+    retry: string;
+  };
+  binary: {
+    off: string;
+    on: string;
+  };
+  themes: Record<ThemeId, string>;
+  accents: {
+    followTheme: string;
+    amber: string;
+    steelBlue: string;
+    violet: string;
+    crimson: string;
+    pineGreen: string;
+    cream: string;
+  };
+  directions: {
+    north: string;
+    east: string;
+    south: string;
+    west: string;
+    ne: string;
+    se: string;
+    sw: string;
+    nw: string;
+  };
+  wheel: {
+    previewHint: string;
+    sectorsLabel: (count: number) => string;
+    dropToBind: (slotNum: number) => string;
+    releaseToSwap: string;
+    unnamed: string;
+    unassigned: string;
+    slotNumbered: (slotNum: number) => string;
+    overlayHintTitle: string;
+    editorHintTitle: string;
+    overlayHintSub: string;
+    countAndThemeRow: string;
+    soundRow: string;
+    sizeRow: string;
+  };
+  editor: {
+    changeIconAria: string;
+    changeIconTitle: string;
+    iconDrawerDone: string;
+    iconDrawerOpen: string;
+    clearSlot: string;
+    iconTabLibrary: string;
+    iconTabCustom: string;
+    collapse: string;
+    searchIconPlaceholder: string;
+    uploadImage: string;
+    extractExeIcon: string;
+    sectionIdentity: string;
+    labelInput: string;
+    labelPlaceholder: string;
+    subtitleInput: string;
+    subtitlePlaceholder: string;
+    accentAndIconTitle: string;
+    currentIcon: (iconLabel: string) => string;
+    customImageLabel: string;
+    sectionAction: string;
+    appPathPlaceholder: string;
+    browseFile: string;
+    browseFolder: string;
+    appArgsPlaceholder: string;
+    urlPlaceholder: string;
+    shortcutPlaceholder: string;
+    recordingKeys: string;
+    recordShortcut: string;
+    modifiersLabel: string;
+    presetsLabel: string;
+    commandPlaceholder: string;
+    textPlaceholder: string;
+    textModeTitle: string;
+    textModePasteDesc: string;
+    textModeUnicodeDesc: string;
+    textModeUnicodeBtn: string;
+    textModePasteBtn: string;
+    textAutoEnterTitle: string;
+    textAutoEnterDesc: string;
+    textAutoEnterAria: string;
+    emptyActionHint: string;
+  };
+  actions: Record<Exclude<ActionType, "none">, string>;
+  systemActions: Record<SystemActionId, string>;
+  triggersPage: {
+    hardwareHeader: string;
+    operationTitle: string;
+    operationDesc: string;
+    middleDoubleBadge: string;
+    middleHoldBadge: string;
+    xbutton1Badge: string;
+    xbutton2Badge: string;
+    holdPrefixBadge: (key: string) => string;
+    unboundBadge: string;
+    sectionKeybinds: string;
+    allDisabledWarn: string;
+    primaryTitle: string;
+    primaryDesc: string;
+    secondaryTitle: string;
+    secondaryDesc: string;
+    hotkeyInputAria: (channelNum: number, isHold: boolean) => string;
+    hotkeyPending: string;
+    holdKeyPending: string;
+    hotkeyPlaceholder: string;
+    holdKeyPlaceholder: string;
+    recordingHoldOrHotkey: string;
+    recordHoldKey: string;
+    recordHotkey: string;
+    holdPresetsLabel: string;
+    hotkeyPresetsLabel: string;
+    triggerKinds: Record<TriggerKind, string>;
+    sectionTiming: string;
+    doubleClickTitle: string;
+    doubleClickDesc: string;
+    doubleClickDecAria: string;
+    doubleClickIncAria: string;
+    holdTimeTitle: string;
+    holdTimeDesc: string;
+    holdTimeDecAria: string;
+    holdTimeIncAria: string;
+    sectionSystem: string;
+    launchStartupTitle: string;
+    launchStartupDesc: string;
+    startMinimizedTitle: string;
+    startMinimizedDesc: string;
+    sectionExclusions: string;
+    excludeFullscreenTitle: string;
+    excludeFullscreenDesc: string;
+    specifyExeTitle: string;
+    specifyExeDesc: string;
+    exeInputPlaceholder: string;
+    exeInputAria: string;
+    addBtn: string;
+    pickExeBtn: string;
+    hideRunningBtn: string;
+    showRunningBtn: string;
+    runningHint: string;
+    refreshBtn: string;
+    scanningRunning: string;
+    noRunningApps: string;
+    alreadyAddedTag: string;
+    addTag: string;
+    sectionActiveRules: (count: number) => string;
+    noExcludedApps: string;
+    trayPauseTip: string;
+    removeExeAria: (proc: string) => string;
+    removeBtn: string;
+  };
+  closeDialog: {
+    kicker: string;
+    title: string;
+    description: string;
+    cancel: string;
+    minimize: string;
+    quit: string;
+  };
+  iconLabels: Record<string, string>;
+}

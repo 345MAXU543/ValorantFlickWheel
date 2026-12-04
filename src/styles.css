@@ -1,0 +1,391 @@
+:root {
+  --val-bg-base: #0f1923;
+  --val-bg-deep: #0b1219;
+  --val-bg-surface: #15212d;
+  --val-bg-row: rgba(236, 232, 225, 0.03);
+  --val-bg-row-hover: rgba(236, 232, 225, 0.065);
+  --val-bg-control: #1a2734;
+  --val-cream: #ece8e1;
+  --val-muted: #8b97a4;
+  --val-dim: #5c6875;
+  --val-crimson: #ff4655;
+  --val-crimson-soft: rgba(255, 70, 85, 0.14);
+  --val-border: rgba(236, 232, 225, 0.13);
+  --val-border-strong: rgba(236, 232, 225, 0.28);
+  --font-ui: "Segoe UI", "Microsoft JhengHei UI", system-ui, sans-serif;
+  --font-display: "Bahnschrift", "DIN Alternate", "Segoe UI", "Microsoft JhengHei UI", sans-serif;
+  --font-mono: "Bahnschrift", "Cascadia Mono", "Consolas", "Microsoft JhengHei UI", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.overlay-mode,
+body.overlay-mode #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+body.editor-mode {
+  background: var(--val-bg-base);
+  color: var(--val-cream);
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 25, 35, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(236, 232, 225, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--val-crimson);
+}
+
+@keyframes wheelPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wheel-pop-enter {
+  animation: wheelPopIn 110ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-pop-enter {
+    animation: none;
+  }
+}
+
+/* Valorant Tactical Training Range Grid */
+.val-range-canvas {
+  background-color: var(--val-bg-deep);
+  background-image:
+    linear-gradient(135deg, rgba(236, 232, 225, 0.018) 25%, transparent 25%),
+    linear-gradient(to right, rgba(236, 232, 225, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 225, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px, 32px 32px, 32px 32px;
+}
+
+.val-kicker {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--val-muted);
+}
+
+.val-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Valorant Diagonal Header Tabs */
+.val-top-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--val-muted);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0 22px;
+  height: 100%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.val-top-tab:hover {
+  color: var(--val-cream);
+  background: rgba(236, 232, 225, 0.04);
+}
+
+.val-top-tab.is-active {
+  color: var(--val-cream);
+  background: linear-gradient(180deg, rgba(255, 70, 85, 0.02) 0%, rgba(255, 70, 85, 0.12) 100%);
+}
+
+.val-top-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--val-crimson);
+}
+
+/* Flat Valorant Ledger Row (label left, control right) */
+.val-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 16px;
+  background: var(--val-bg-row);
+  border-bottom: 1px solid rgba(236, 232, 225, 0.08);
+  transition: background-color 110ms ease;
+}
+
+.val-row:hover {
+  background: var(--val-bg-row-hover);
+}
+
+/* Valorant Framed Action Button */
+.val-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 0;
+  border: 1px solid var(--val-border-strong);
+  background: rgba(236, 232, 225, 0.04);
+  color: var(--val-cream);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease;
+}
+
+.val-btn:hover:not(:disabled) {
+  background: rgba(236, 232, 225, 0.11);
+  border-color: var(--val-cream);
+}
+
+.val-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.val-btn:focus-visible,
+.val-input:focus-visible,
+.val-binary:focus-visible {
+  outline: 1px solid var(--val-crimson);
+  outline-offset: 2px;
+}
+
+.val-btn-crimson {
+  background: var(--val-crimson);
+  border-color: var(--val-crimson);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.val-btn-crimson:hover:not(:disabled) {
+  background: #ff5b69;
+  border-color: #ff5b69;
+}
+
+.val-btn-cream {
+  background: var(--val-cream);
+  border-color: var(--val-cream);
+  color: #0f1923;
+  font-weight: 700;
+}
+
+.val-btn-cream:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Sharp Input */
+.val-input {
+  width: 100%;
+  background: var(--val-bg-control);
+  border: 1px solid var(--val-border);
+  border-radius: 0;
+  padding: 8px 11px;
+  color: var(--val-cream);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.val-input::placeholder {
+  color: var(--val-dim);
+}
+
+.val-input:focus {
+  background: #1f2e3d;
+  border-color: var(--val-crimson);
+}
+
+.val-textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.55;
+}
+
+/* Signature Valorant [ 關閉 | 開啟 ] Binary Toggle */
+.val-binary {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: 128px;
+  border: 1px solid var(--val-border-strong);
+  background: var(--val-bg-deep);
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.val-binary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.val-binary-cell {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--val-dim);
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.val-binary-cell.is-off-active {
+  background: rgba(236, 232, 225, 0.14);
+  color: var(--val-cream);
+}
+
+.val-binary-cell.is-on-active {
+  background: var(--val-crimson);
+  color: #ffffff;
+}
+
+/* Segmented Keybind / Mode Tabs */
+.val-subtab-strip {
+  display: flex;
+  border-bottom: 1px solid var(--val-border);
+  gap: 2px;
+}
+
+.val-subtab {
+  position: relative;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--val-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  margin-bottom: -1px;
+  transition: color 100ms ease, background-color 100ms ease;
+}
+
+.val-subtab:hover {
+  color: var(--val-cream);
+  background: rgba(236, 232, 225, 0.04);
+}
+
+.val-subtab.is-active {
+  color: var(--val-cream);
+  border-bottom-color: var(--val-crimson);
+  background: rgba(255, 70, 85, 0.08);
+}
+
+.val-mode-btn {
+  border: 1px solid var(--val-border);
+  background: var(--val-bg-control);
+  color: var(--val-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 100ms ease;
+}
+
+.val-mode-btn:hover {
+  color: var(--val-cream);
+  border-color: var(--val-border-strong);
+}
+
+.val-mode-btn.is-active {
+  background: rgba(255, 70, 85, 0.16);
+  border-color: var(--val-crimson);
+  color: var(--val-cream);
+  box-shadow: inset 0 -2px 0 var(--val-crimson);
+}
+
+.val-num-box {
+  min-width: 72px;
+  padding: 5px 8px;
+  text-align: center;
+  background: var(--val-bg-deep);
+  border: 1px solid var(--val-border-strong);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--val-cream);
+}
+
+.val-range {
+  width: 100%;
+  accent-color: var(--val-crimson);
+  cursor: pointer;
+}
+
+.val-keybind-slot {
+  background: var(--val-bg-control);
+  border: 1px solid var(--val-border);
+  color: var(--val-cream);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+}
