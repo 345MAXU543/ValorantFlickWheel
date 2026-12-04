@@ -16,6 +16,8 @@ Powered by Tauri v2 · Rust Win32 Hooks · React · TypeScript
 
 </div>
 
+> *"Who says you need to buy a **Logitech MX Master 4** just to get a radial wheel?"* — Give **any** mouse or keyboard a zero-bloat tactical Actions Ring for free.
+
 ---
 
 <a id="download-exe"></a>
